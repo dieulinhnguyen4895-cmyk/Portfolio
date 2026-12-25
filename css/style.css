@@ -353,20 +353,16 @@ body.play.inai .aarea.onball{cursor:pointer!important}
 @media(prefers-reduced-motion:reduce){#introImg{animation:none}}
 @media(max-width:640px){#intro .content{flex-direction:column;gap:10px;padding:16px 12px}#intro .icol{align-items:center}#intro .icol .row{justify-content:center}#intro .big{font-size:calc((100vw - 70px)/21.4)}}
 #intro .big span{color:#05057a}
-#infoImg{animation:spin 2.4s steps(16) infinite}
-@media (prefers-reduced-motion:reduce){#infoImg{animation:none}}
-#infoB .meta{font-family:'VT323',monospace;font-size:28px;font-weight:400;line-height:1.1;margin:0 0 6px;color:var(--ink);text-shadow:1px 0 0 currentColor}#infoB .meta b{font-weight:400}
-#infoB .chiplab{font-family:'VT323',monospace;font-size:20px;margin:10px 0 6px;color:#333}
-#infoB .chips{display:flex;flex-wrap:wrap;gap:8px}
-#infoB .chip{font-family:'Geist Pixel',ui-monospace,monospace;font-size:17px;min-width:0;padding:5px 12px;background:var(--c,#d9532a);color:#fff;border-color:color-mix(in srgb,var(--c,#d9532a),#fff 45%) #3a1406 #3a1406 color-mix(in srgb,var(--c,#d9532a),#fff 45%);box-shadow:inset -2px -2px 0 color-mix(in srgb,var(--c,#d9532a),#000 35%),inset 2px 2px 0 color-mix(in srgb,var(--c,#d9532a),#fff 25%);transition:transform .12s steps(3)}
-#infoB .chip:hover{transform:scale(1.08)}
-#infoB .chip{font-size:14px;padding:4px 10px}
-#infoB .chips{gap:6px}
-#infoB .meta{white-space:normal}
-#infoB .desc{font-family:'Geist Pixel',ui-monospace,monospace;font-size:14px;line-height:18px;margin:4px 0 8px;color:#222;max-width:440px}
-#infoB .chiplab{color:#3a3a46}
-body.dark #info{--face:#c3c3c3;--hi:#ffffff;--lo:#808080;--dk:#0a0a0a;--ink:#111;--title1:#05057a;--title2:#2a6fd6}
-body.dark #info .raised,body.dark #info .bevbtn:not(.chip){box-shadow:inset -2px -2px 0 var(--lo),inset 2px 2px 0 #dfdfdf}
+#detail .meta{font-family:'VT323',monospace;font-size:28px;font-weight:400;line-height:1.1;margin:0 0 6px;color:var(--ink);text-shadow:1px 0 0 currentColor}#detail .meta b{font-weight:400}
+#detail .chiplab{font-family:'VT323',monospace;font-size:20px;margin:10px 0 6px;color:#333}
+#detail .chips{display:flex;flex-wrap:wrap;gap:8px}
+#detail .chip{font-family:'Geist Pixel',ui-monospace,monospace;font-size:17px;min-width:0;padding:5px 12px;background:var(--c,#d9532a);color:#fff;border-color:color-mix(in srgb,var(--c,#d9532a),#fff 45%) #3a1406 #3a1406 color-mix(in srgb,var(--c,#d9532a),#fff 45%);box-shadow:inset -2px -2px 0 color-mix(in srgb,var(--c,#d9532a),#000 35%),inset 2px 2px 0 color-mix(in srgb,var(--c,#d9532a),#fff 25%);transition:transform .12s steps(3)}
+#detail .chip:hover{transform:scale(1.08)}
+#detail .chip{font-size:14px;padding:4px 10px}
+#detail .chips{gap:6px}
+#detail .meta{white-space:normal}
+#detail .desc{font-family:'Geist Pixel',ui-monospace,monospace;font-size:14px;line-height:18px;margin:4px 0 8px;color:#222;max-width:440px}
+#detail .chiplab{color:#3a3a46}
 #cursor{position:fixed;left:0;top:0;width:88px;height:88px;pointer-events:none;z-index:100;transform:translate(-50%,-50%);image-rendering:pixelated;filter:drop-shadow(3px 3px 0 rgba(0,0,0,.35))}
 #cursor.press{filter:brightness(1.25) drop-shadow(3px 3px 0 rgba(0,0,0,.35))}
 @media(max-width:820px){.win{inset:4px}.tools,.strip{display:none}.menu{font-size:20px;gap:0;overflow:hidden}.menu span{padding:0 6px}.title .t{font-size:22px}.title .wbtn:not(.x){display:none}.pal{overflow-x:auto}.cur{flex:none}.swatches{grid-auto-columns:26px;grid-template-rows:repeat(2,26px)}#coords{display:none}.status .grow{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;line-height:30px}}
@@ -473,4 +469,27 @@ body.dark .tool canvas{filter:invert(1) hue-rotate(180deg)}
  .stext{top:7%;right:7%;transform:none;white-space:normal;font-size:22px;line-height:1.25}
  .slogos{top:23%;right:7%;max-width:none;gap:8px}
  .slogos img{height:calc(var(--h,1)*18px)}
+}
+/* ---------- section details on the canvas, under the items ---------- */
+#detail{position:absolute;color:#111;pointer-events:none}
+#detail[hidden]{display:none}
+#detail .meta{margin:0 0 6px;color:#111}
+#detail .desc{max-width:none}
+/* a paper note like the hint notes; laid out all the time, visible once open */
+#detail{visibility:hidden;padding:12px 16px 16px;background:#ffffe1;border:2px solid #000;box-shadow:3px 3px 0 rgba(0,0,0,.45)}
+#detail.open{visibility:visible;animation:pop .3s steps(4)}
+@media(prefers-reduced-motion:reduce){#detail.open{animation:none}}
+#xNote .touch{display:none}
+@media(hover:none){#xNote .mouse{display:none}#xNote .touch{display:inline}}
+/* the cursor item gets small over the text so it does not hide it */
+body.overdetail #cursor{width:40px!important;height:40px!important}
+#tip.below:before,#tip.below:after{left:24px;border:10px solid transparent;border-top:0}
+#tip.below:before{top:-12px;border-bottom-color:#000}
+#tip.below:after{top:-9px;border-bottom-color:#ffffe1}
+@media(max-width:820px){
+ .body{flex-direction:column}
+ .strip{display:flex;flex-direction:row;width:auto;flex:none;gap:6px;overflow:visible}
+ .thumb{flex:1 1 0;min-width:0;font-size:13px}
+ .thumb img{width:34px;height:34px}
+ .paper{min-height:0}
 }
